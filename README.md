@@ -1,4 +1,3 @@
-# DentistPlus
 # 🦷 DentistPlus
 
 🇬🇧 [English](#-english) · 🇫🇷 [Français](#-français)
@@ -30,6 +29,11 @@ DentistPlus is a multilingual online appointment booking app for a dental clinic
 - Link to the clinic on Google Maps
 - 4 languages: **French, Arabic (right-to-left), English, Mandarin**
 - Light / dark mode, responsive on mobile
+- Symptom helper that suggests the right care and dentist
+- Optional health questionnaire, referral code, QR-code booking ticket
+- Offers, about the clinic, contact form, privacy notice with consent (Law 09-08)
+- Installable (PWA) and works offline; SEO and social share preview
+- Accessibility: skip link, keyboard focus, larger-text button
 
 **For the clinic**
 - Shared reception desk mode: the secretary books on behalf of a patient (phone booking)
@@ -47,13 +51,17 @@ Open `index.html` in a browser. No build step, no dependencies.
 
 > ⚠️ **Demo mode:** on GitHub Pages the data is not saved or shared between visitors (no backend yet). The secretary and clinic areas are demos, not real security.
 
+### Tests
+`npm test` (Node 20+) checks translations, slot logic and page metadata. It also runs on every push with GitHub Actions.
+
 ### Roadmap
 - [ ] Backend with Supabase (PostgreSQL + authentication)
 - [ ] Real accounts and roles (patient, dentist, secretary, admin)
 - [ ] Automatic reminders by SMS / e-mail / WhatsApp
 - [ ] PDF invoices and online deposit payment
-- [ ] Installable app (PWA)
-- [ ] Tests, Docker and CI pipeline
+- [x] Installable app (PWA)
+- [x] Automated tests and CI (GitHub Actions)
+- [ ] Docker
 
 ### Author
 **Nacer Essoujaa** — IT student (digitalization of local authorities), Fès, Morocco.
@@ -80,6 +88,11 @@ DentistPlus est une application web multilingue de prise de rendez-vous en ligne
 - Lien Google Maps vers la clinique
 - 4 langues : **français, arabe (de droite à gauche), anglais, mandarin**
 - Mode clair / sombre, adapté aux mobiles
+- Assistant de symptômes qui conseille le bon soin et le bon dentiste
+- Questionnaire de santé facultatif, code de parrainage, ticket de rendez-vous avec QR code
+- Offres, présentation de la clinique, formulaire de contact, notice de confidentialité avec consentement (loi 09-08)
+- Installable (PWA) et utilisable hors ligne ; SEO et aperçu de partage
+- Accessibilité : lien d'évitement, focus clavier, bouton de texte agrandi
 
 **Pour la clinique**
 - Mode secrétariat commun : la secrétaire réserve au nom d'un patient (réservation par téléphone)
@@ -97,13 +110,17 @@ Ouvrir `index.html` dans un navigateur. Aucune installation ni dépendance.
 
 > ⚠️ **Mode démo :** sur GitHub Pages, les données ne sont ni enregistrées ni partagées entre visiteurs (pas encore de backend). Les espaces secrétariat et clinique sont des démonstrations, sans vraie sécurité.
 
+### Tests
+`npm test` (Node 20+) vérifie les traductions, la logique des créneaux et les métadonnées. Il s'exécute aussi à chaque push avec GitHub Actions.
+
 ### Feuille de route
 - [ ] Backend avec Supabase (PostgreSQL + authentification)
 - [ ] Vrais comptes et rôles (patient, dentiste, secrétaire, admin)
 - [ ] Rappels automatiques par SMS / e-mail / WhatsApp
 - [ ] Factures PDF et paiement d'acompte en ligne
-- [ ] Application installable (PWA)
-- [ ] Tests, Docker et pipeline CI
+- [x] Application installable (PWA)
+- [x] Tests automatiques et CI (GitHub Actions)
+- [ ] Docker
 
 ### Auteur
 **Nacer Essoujaa** — étudiant en informatique (digitalisation des collectivités territoriales), Fès, Maroc.
