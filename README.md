@@ -51,11 +51,16 @@ Open `index.html` in a browser. No build step, no dependencies.
 
 > ⚠️ **Demo mode:** on GitHub Pages the data is not saved or shared between visitors (no backend yet). The secretary and clinic areas are demos, not real security.
 
+### Supabase backend (optional)
+1. Create a free project on supabase.com and run `supabase/schema.sql` in the SQL Editor.
+2. Create a staff user (Authentication > Users) and add it to the `staff` table (last line of the SQL file).
+3. Put the project URL and public key in `config.js`. Without them the site stays in demo mode.
+
 ### Tests
 `npm test` (Node 20+) checks translations, slot logic and page metadata. It also runs on every push with GitHub Actions.
 
 ### Roadmap
-- [ ] Backend with Supabase (PostgreSQL + authentication)
+- [x] Optional Supabase backend (PostgreSQL, row-level security, staff login): see `supabase/schema.sql` and `config.js`
 - [ ] Real accounts and roles (patient, dentist, secretary, admin)
 - [ ] Automatic reminders by SMS / e-mail / WhatsApp
 - [ ] PDF invoices and online deposit payment
@@ -110,11 +115,16 @@ Ouvrir `index.html` dans un navigateur. Aucune installation ni dépendance.
 
 > ⚠️ **Mode démo :** sur GitHub Pages, les données ne sont ni enregistrées ni partagées entre visiteurs (pas encore de backend). Les espaces secrétariat et clinique sont des démonstrations, sans vraie sécurité.
 
+### Backend Supabase (optionnel)
+1. Créez un projet gratuit sur supabase.com et exécutez `supabase/schema.sql` dans le SQL Editor.
+2. Créez un utilisateur du personnel (Authentication > Users) et ajoutez-le à la table `staff` (dernière ligne du fichier SQL).
+3. Renseignez l'URL du projet et la clé publique dans `config.js`. Sans eux, le site reste en mode démo.
+
 ### Tests
 `npm test` (Node 20+) vérifie les traductions, la logique des créneaux et les métadonnées. Il s'exécute aussi à chaque push avec GitHub Actions.
 
 ### Feuille de route
-- [ ] Backend avec Supabase (PostgreSQL + authentification)
+- [x] Backend Supabase optionnel (PostgreSQL, sécurité par ligne, connexion du personnel) : voir `supabase/schema.sql` et `config.js`
 - [ ] Vrais comptes et rôles (patient, dentiste, secrétaire, admin)
 - [ ] Rappels automatiques par SMS / e-mail / WhatsApp
 - [ ] Factures PDF et paiement d'acompte en ligne
