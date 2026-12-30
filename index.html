@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>DentistPlus – Prise de rendez-vous</title>
 <meta name="claude:search" content="DentistPlus : application de prise de rendez-vous en ligne pour une clinique dentaire avec 4 dentistes, en français, arabe, anglais et mandarin. Choix du dentiste et du créneau, assistant de symptômes, avis, tarifs, FAQ, ticket QR, installable. Un espace clinique propose statistiques et dossiers. Style bleu sobre.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="DentistPlus : réservation en ligne de rendez-vous dentaires. 4 dentistes, 4 langues (FR, AR, EN, 中文). Online dental appointment booking.">
-<meta name="theme-color" content="#0b63c4">
+<meta name="theme-color" content="#0e1a21">
 <link rel="canonical" href="https://galadvi.github.io/DentistPlus/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="DentistPlus"><meta property="og:title" content="DentistPlus – Dentistry, elevated."><meta property="og:description" content="Book your dental appointment online in under a minute. Réservez en ligne en moins d’une minute."><meta property="og:url" content="https://galadvi.github.io/DentistPlus/"><meta property="og:image" content="https://galadvi.github.io/DentistPlus/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DentistPlus – Dentistry, elevated."><meta name="twitter:image" content="https://galadvi.github.io/DentistPlus/og.png">
@@ -93,7 +93,7 @@ details summary{cursor:pointer}#qd{margin-top:10px}.tk2{border:1px dashed var(--
 <input id="rn" data-p="rvN" style="margin-top:8px"><textarea id="rx" rows="2" data-p="rvX" style="margin-top:8px"></textarea>
 <button class="go" id="rb" data-t="rvB"></button><div id="rr"></div></section>
 <section><h2 data-t="s2"></h2><div class="row" id="days"></div></section>
-<section><h2 data-t="s3"></h2><div class="slots" id="slots"></div><p class="sub" id="hint"></p></section>
+<section><h2 data-t="s3"></h2><div class="slots" id="slots"></div><div id="wlr" class="acts" style="margin-top:10px"></div><p class="sub" id="hint"></p></section>
 <section><h2 data-t="s4"></h2>
 <label for="nm" data-t="nm"></label><input id="nm" autocomplete="name">
 <label for="tel" data-t="tel"></label><input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
@@ -110,7 +110,7 @@ details summary{cursor:pointer}#qd{margin-top:10px}.tk2{border:1px dashed var(--
 </div>
 <div id="vT" class="hide"><section><h2 data-t="tT"></h2><label for="ins" data-t="insL"></label><select id="ins"><option value="0.7" data-t="insA"></option><option value="0.8" data-t="insB"></option><option value="0" data-t="insC"></option></select><div id="tar" style="margin-top:8px"></div><p class="sub" data-t="tn"></p><p class="sub" data-t="insW"></p></section></div>
 <div id="vI" class="hide"></div>
-<div id="vS" class="hide"><section><h2 data-t="tS"></h2><div id="pinx"><label for="pc" data-t="pin"></label><input id="pc" type="password" inputmode="numeric"></div><div id="sbx" class="hide"><label for="se">E-mail</label><input id="se" type="email" autocomplete="username"><label for="sp">Password</label><input id="sp" type="password" autocomplete="current-password"></div><button class="go" id="pb" data-t="pg"></button><div id="pr"></div><p class="sub">+212 5 35 00 00 00</p></section></div>
+<div id="vS" class="hide"><section><h2 data-t="tS"></h2><div id="pinx"><label for="pc" data-t="pin"></label><input id="pc" type="password" inputmode="numeric"></div><div id="sbx" class="hide"><p class="sub">Staff login: use the e-mail and password of the secretary account (not the demo code).</p><label for="se">E-mail</label><input id="se" type="email" autocomplete="username"><label for="sp">Password</label><input id="sp" type="password" autocomplete="current-password"></div><button class="go" id="pb" data-t="pg"></button><div id="pr"></div><p class="sub">+212 5 35 00 00 00</p></section></div>
 <div id="vM" class="hide"><section><h2 data-t="tM"></h2><div id="mine"></div></section></div>
 <div id="vA" class="hide">
 <section><h2 data-t="ad_f"></h2><select id="af"></select></section>
@@ -158,9 +158,12 @@ function stars(id){const r=revs(id);if(!r.length)return"";return"★ "+(r.reduce
 function drawDocs(){const b=$("docs");b.innerHTML="";DOCS.forEach(x=>{const e=mk("button","doc dc"+(S.doc===x.id?" on":""));e.setAttribute("aria-pressed",S.doc===x.id);const w=mk("div");w.append(mk("b",0,x.n[li()]),mk("small",0,x.s[li()]),mk("small",0,stars(x.id)));e.append(av(x.id,44),w);e.onclick=()=>{S.doc=x.id;S.time=null;drawDocs();drawSlots()};b.append(e)});drawRev()}
 function drawRev(){const s=$("rv");if(!S.doc){s.classList.add("hide");return}s.classList.remove("hide");const b=$("rvl");b.innerHTML="";const p=$("pf"),d=PR[S.doc];p.innerHTML="";{const w=mk("div","pf"),x=mk("div");x.append(mk("b",0,dn(S.doc)),mk("p","sub",d.b[li()]),A(d.li,"LinkedIn"));w.append(av(S.doc,64),x);p.append(w)}revs(S.doc).forEach(x=>{const e=mk("div","it"),l=mk("div");l.append(mk("b",0,"★".repeat(x.s)+" "+x.n),mk("small",0,x.t));e.append(l);b.append(e)})}
 function drawDays(){const b=$("days");b.innerHTML="";DAYS.forEach(d=>{const e=mk("button","day"+(S.date===iso(d)?" on":""));e.setAttribute("aria-pressed",S.date===iso(d));e.append(mk("small",0,d.toLocaleDateString(loc(),{weekday:"short"})),mk("br"),mk("b",0,d.getDate()+"/"+(d.getMonth()+1)));e.onclick=()=>{S.date=iso(d);S.time=null;drawDays();drawSlots()};b.append(e)})}
-function drawSlots(){const b=$("slots");b.innerHTML="";const ok=S.doc&&S.date;$("hint").textContent=ok?fr(S.date)+" · "+dn(S.doc):t("h0");if(!ok){upd();return}
+function drawSlots(){const b=$("slots"),w=$("wlr");b.innerHTML="";w.innerHTML="";const ok=S.doc&&S.date;$("hint").textContent=ok?fr(S.date)+" · "+dn(S.doc):t("h0");if(!ok){upd();return}
  if(off.has(S.doc+"_"+S.date)){$("hint").textContent=t("off");upd();return}
- HRS.forEach(h=>{const sp=span(h,dur()),e=mk("button","slot"+(S.time===h?" on":""),h);e.setAttribute("aria-pressed",S.time===h);if(!sp)e.disabled=true;else if(sp.some(x=>taken.has(key(S.doc,S.date,x))))e.classList.add("tk");e.onclick=()=>{S.time=h;drawSlots()};b.append(e)});upd()}
+ const tk=[];
+ HRS.forEach(h=>{const sp=span(h,dur()),e=mk("button","slot"+(S.time===h?" on":""),h);e.setAttribute("aria-pressed",S.time===h);if(!sp)e.disabled=true;else if(sp.some(x=>taken.has(key(S.doc,S.date,x)))){e.disabled=true;e.classList.add("tk");tk.push(h)}e.onclick=()=>{S.time=h;drawSlots()};b.append(e)});
+ if(tk.length){const sel=document.createElement("select");sel.setAttribute("aria-label",t("wl"));tk.forEach(h=>{const o=mk("option",0,h);o.value=h;sel.append(o)});const bt=mk("button","x",t("wl"));bt.style.cssText="border-color:var(--pr);color:var(--pr)";bt.onclick=async()=>{S.time=sel.value;await book();S.time=null;drawSlots()};w.append(sel,bt)}
+ upd()}
 const EST=[[80,80],[210,210],[175,175],[175,437.5],[175,175],null,[2250,2250],null,[1575,1575]];
 function drawTar(){const b=$("tar"),rate=+$("ins").value;b.innerHTML="";SV.forEach((s,i)=>{const e=mk("div","it"),l=mk("div"),x=EST[i];l.append(mk("span",0,SVN[i][li()]));e.append(l,mk("span","pr",t("from")+" "+s[2]+" MAD"));
  if(rate>0){const m=mk("small",0,x?t("est")(Math.round(x[0]*rate),Math.round(x[1]*rate),s[2])+(i===8?" "+t("kid"):"")+(i===6?" "+t("cap"):""):t("nc"));l.append(m)}b.append(e)})}
@@ -187,7 +190,7 @@ async function book(){
   if(sp.some(x=>taken.has(key(S.doc,S.date,x)))){
    if(SB)await SB.from("waitlist").insert({doctor:S.doc,date:S.date,time:S.time,name:nm,phone:tel});else if(db)await db.collection("attente").doc("w"+Date.now()+Math.random().toString(36).slice(2,6)).set({doctor:S.doc,date:S.date,time:S.time,name:nm,phone:tel,at:Date.now()});
    msg(t("wlo"),"ok");return}
-  if(SB){const {data,error}=await SB.rpc("book_appointment",{p:{...rec,times:sp}});if(error||(data&&data.error)){await sbRefresh();msg(t("eK"),"er");return}await sbRefresh()}else if(db){
+  if(SB){const {data,error}=await SB.rpc("book_appointment",{p:{...rec,times:sp}});if(error){console.error(error);await sbRefresh();msg(t("eG")+" ("+(error.message||error.code)+")","er");return}if(data&&data.error){await sbRefresh();msg(data.error==="taken"?t("eK"):t("eG")+" ("+data.error+")","er");return}await sbRefresh()}else if(db){
    const refs=sp.map(x=>db.doc("slots/"+key(S.doc,S.date,x)));
    for(const r of refs){const lk=await r.acquire({holder:"p"+Math.random().toString(36).slice(2),ttlMs:8000});if(!lk.acquired){msg(t("eK"),"er");return}const sn=await r.get();if(sn.exists&&sn.data()&&sn.data().doctor){msg(t("eK"),"er");return}}
    const f=$("ph").files[0];if(as&&f){try{rec.photo=(await as.upload(f)).id}catch(_){}}
@@ -289,7 +292,11 @@ async function sbInit(){const c=typeof window!=="undefined"&&window.DP_CONFIG;if
  try{if(await isStaff()){S.sec=true;openClinic()}}catch(_){}
  await sbRefresh();setInterval(sbRefresh,10000);return true}
 async function isStaff(){const {data}=await SB.auth.getUser();if(!data||!data.user)return false;const r=await SB.from("staff").select("user_id");return !!(r.data&&r.data.length)}
-async function staffLogin(){const pr=$("pr");pr.innerHTML="";const {error}=await SB.auth.signInWithPassword({email:$("se").value.trim(),password:$("sp").value});if(error||!(await isStaff())){pr.append(mk("div","msg er",t("pe")));return}$("sp").value="";S.sec=true;$("sb").classList.remove("hide");openClinic();$("tA").click()}
+async function staffLogin(){const pr=$("pr");pr.innerHTML="";const say=m=>pr.append(mk("div","msg er",m));
+ const {error}=await SB.auth.signInWithPassword({email:$("se").value.trim(),password:$("sp").value});
+ if(error){say(error.message);return}
+ if(!(await isStaff())){say("This account is not in the staff table. Run the insert into public.staff for this e-mail.");return}
+ $("sp").value="";S.sec=true;$("sb").classList.remove("hide");openClinic();$("tA").click()}
 async function sbRefresh(){try{const [s,a,c]=await Promise.all([SB.from("slots").select("id"),SB.from("reviews").select("*"),SB.from("leaves").select("*")]);taken=new Set((s.data||[]).map(x=>x.id));AV=a.data||[];CG=c.data||[];off=new Set(CG.map(x=>x.id));drawSlots();drawDocs();
  if(STAFF){const [r,w]=await Promise.all([SB.from("appointments").select("*"),SB.from("waitlist").select("*")]);RD=r.data||[];WL=w.data||[]}drawAdmin()}catch(_){}}
 function saveLocal(){try{localStorage.setItem("dp_rdv",JSON.stringify(RD))}catch(_){}}
@@ -298,7 +305,8 @@ function patchR(r,p){if(SB)return SB.from("appointments").update(p).eq("id",r.id
 function openClinic(){$("tA").classList.remove("hide");if(SB){STAFF=true;sbRefresh();return}if(db&&!subA){subA=true;db.collection("rdv").onSnapshot(s=>{RD=s.docs.map(d=>({id:d.id,...d.data()}));drawAdmin()},()=>{$("list").textContent=t("de")});db.collection("attente").onSnapshot(s=>{WL=s.docs.map(d=>({id:d.id,...d.data()}));drawAdmin()},()=>{})}}
 $("ins").onchange=drawTar;
 $("fs").onclick=()=>document.documentElement.classList.toggle("big");
-$("th").onclick=()=>{const r=document.documentElement,d=matchMedia("(prefers-color-scheme: dark)").matches,c=r.dataset.theme||"light";r.dataset.theme=c==="dark"?"light":"dark"};
+try{const th=localStorage.getItem("dp_theme");if(th)document.documentElement.dataset.theme=th}catch(_){}
+$("th").onclick=()=>{const r=document.documentElement,d=matchMedia("(prefers-color-scheme: dark)").matches,c=r.dataset.theme||"light";r.dataset.theme=c==="dark"?"light":"dark";try{localStorage.setItem("dp_theme",r.dataset.theme)}catch(_){}};
 $("af").onchange=drawAdmin;$("fv").onchange=drawAdmin;$("fq").oninput=drawAdmin;
 $("ex").onclick=async()=>{const f=flt(),q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';const csv="\ufeff"+[["Date","Heure","Médecin","Soin","Nom","Téléphone","Motif","Statut","Acompte"].map(q).join(","),...RD.filter(r=>!f||r.doctor===f).sort((a,c)=>(a.date+a.time).localeCompare(c.date+c.time)).map(r=>[r.date,r.time,dn(r.doctor),SV[r.type||0][0],r.name,r.phone,r.reason,r.status,r.paid?"oui":"non"].map(q).join(","))].join("\n");try{const d=await claude.use("downloads");await d.save({filename:"rendez-vous-dentistplus.csv",data:csv})}catch(_){try{await navigator.clipboard.writeText(csv);$("cnt").textContent="CSV copié dans le presse-papiers"}catch(__){}}};
 $("cb").onclick=()=>{const d=$("cdt").value,dc=$("cd").value;if(!d)return;if(SB)SB.from("leaves").upsert({id:dc+"_"+d,doctor:dc,date:d}).then(sbRefresh);else if(db)db.doc("conges/"+dc+"_"+d).set({doctor:dc,date:d})};
